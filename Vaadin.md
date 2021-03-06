@@ -31,7 +31,8 @@ public class MainView extends VerticalLayout implements HasDynamicTitle {
 ```
 
 #### ページタイトルの外部化
-　ページタイトルを `application.yml` に定義することで外部化できます。
+　ページタイトルを `application.yml` に定義することで外部化できます。  
+　また、コマンドライン引数 `--aetherwisp.volvox.presentation.title=<タイトル>` で `application.yml` よりも優先してページタイトルを設定できます。
 
 ##### application.yml
 ```yml
@@ -61,7 +62,7 @@ public class MainView extends VerticalLayout implements HasDynamicTitle {
 
     @Override
     public String getPageTitle() {
-        return this.title;
+        return "ページ名 | " + this.title;
     }
 }
 ```
